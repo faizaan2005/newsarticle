@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+
+<div class="row">
+  <div class="col-md-8">
+    <h1 class="mb-3"><%= title %></h1>
+    <form action="/article/<%= article._id %>/reviews" method="POST">
+      <div class="mb-3">
+        <label for="name" class="form-label">Your Name</label>
+        <input type="text" class="form-control" id="name" name="name" required>
+      </div>
+      <div class="mb-3">
+        <label for="rating" class="form-label">Rating</label>
+        <select class="form-select" id="rating" name="rating">
+          <option value="5">5 Stars</option>
+          <option value="4">4 Stars</option>
+          <option value="3">3 Stars</option>
+          <option value="2">2 Stars</option>
+          <option value="1">1 Star</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label for="comment" class="form-label">Comment</label>
+        <textarea class="form-control" id="comment" name="comment" rows="5" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Submit Review</button>
+      <a href="/article/<%= article._id %>" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

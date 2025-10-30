@@ -1,0 +1,41 @@
+//- File: app_server/views/article-reviews.pug
+extends layout
+
+block content
+  .row
+    .col-12
+      h1= title
+      hr
+
+  .row
+    .col-md-8
+      h3 Existing Reviews
+      if article.reviews && article.reviews.length
+        each review in article.reviews
+          .card.mb-2
+            .card-body
+              strong= review.reviewer
+              span.badge.bg-warning.text-dark.ms-2 #{review.rating} ★
+              p.mt-2= review.comment
+      else
+        p.text-muted No reviews yet. Be the first to add one!
+
+    .col-md-4
+      h3 Add Your Review
+      form(action=`/article/${article._id}/review`, method='post')
+        .mb-3
+          label.form-label(for='reviewer') Your Name
+          input#reviewer.form-control(name='reviewer', required)
+        .mb-3
+          label.form-label(for='rating') Rating
+          select#rating.form-select(name='rating')
+            - for (var i = 5; i >= 1; i--)
+              option(value=i) #{i} ★
+        .mb-3
+          label.form-label(for='comment') Comment
+          textarea#comment.form-control(name='comment', rows='3', required)
+        button.btn.btn-primary(type='submit') Submit Review
+
+  .row.mt-4
+    .col-12
+      a.btn.btn-secondary(href=`/article/${article._id}`) &larr; Back to Article

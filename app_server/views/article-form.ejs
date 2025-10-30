@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+
+<h1><%= title %></h1>
+<hr>
+
+<form action="/new-article" method="POST">
+  <div class="mb-3">
+    <label for="title" class="form-label">Article Title</label>
+    <input type="text" class="form-control" id="title" name="title" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="author" class="form-label">Author</label>
+    <input type="text" class="form-control" id="author" name="author" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="category" class="form-label">Category</label>
+    <select class="form-select" id="category" name="category">
+      <% categoryList.forEach(category => { %>
+        <option value="<%= category %>"><%= category %></option>
+      <% }); %>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label for="content" class="form-label">Content</label>
+    <textarea class="form-control" id="content" name="content" rows="8" required></textarea>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Submit Article</button>
+  <a href="/categories" class="btn btn-secondary">Cancel</a>
+</form>
+
+<%- include('partials/footer') %>

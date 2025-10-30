@@ -1,0 +1,41 @@
+<%- include('partials/header') %>
+
+<div class="row">
+    <div class="col-md-8">
+        <h1 class="mb-3"><%= article.title %></h1>
+        <h5 class="text-muted">By <%= article.author %> in <%= article.category %></h5>
+        <hr>
+
+        <%# The white-space property ensures paragraphs and line breaks are respected %>
+        <p style="white-space: pre-wrap;"><%= article.content %></p>
+
+        <hr>
+
+        <% if (article.tags && article.tags.length > 0) { %>
+            <h5>Tags</h5>
+            <% article.tags.forEach(tag => { %>
+                <span class="badge bg-info me-1"><%= tag %></span>
+            <% }); %>
+        <% } %>
+
+        <div class="mt-4">
+            <a class="btn btn-secondary" href="/categories">← Back to Categories</a>
+            <a class="btn btn-warning ms-2" href="/article/<%= article._id %>/edit">Edit Article</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-light">
+            <div class="card-body">
+                <h5>Reviews</h5>
+                <p>This article has <%= article.reviews.length %> review(s).</p>
+                <% if (article.rating > 0) { %>
+                    <p class="lead">Average Rating: <%= article.rating.toFixed(1) %> ★</p>
+                <% } %>
+                <a class="btn btn-primary w-100" href="/article/<%= article._id %>/reviews">View / Add Reviews</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>
